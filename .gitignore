@@ -1,0 +1,14 @@
+# 构建产物
+target/
+
+# 本地开发数据（H2 数据库、演示附件；不随代码交付）
+data/
+
+# 运行日志
+logs/
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/

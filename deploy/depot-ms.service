@@ -1,0 +1,47 @@
+[Unit]
+Description=车务段管理系统（现在车报表 + 命令签收）
+Documentation=file:/opt/depot-ms/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=depot
+Group=depot
+WorkingDirectory=/opt/depot-ms
+
+# 生产配置（人大金仓）：按现场修改
+Environment="JAVA_HOME=/usr/lib/jvm/java-11-openjdk"
+Environment="SERVER_PORT=8080"
+Environment="UPLOAD_DIR=/opt/depot-ms/data/files"
+Environment="LOG_DIR=/opt/depot-ms/logs"
+Environment="KINGBASE_HOST=127.0.0.1"
+Environment="KINGBASE_PORT=54321"
+Environment="KINGBASE_DB=depot"
+Environment="KINGBASE_USER=depot"
+Environment="KINGBASE_PASSWORD=请修改为强密码"
+Environment="TZ=Asia/Shanghai"
+
+ExecStart=/usr/lib/jvm/java-11-openjdk/bin/java \
+  -Xms256m -Xmx768m \
+  -Duser.timezone=Asia/Shanghai \
+  -Dfile.encoding=UTF-8 \
+  -jar /opt/depot-ms/depot-ms.jar \
+  --spring.profiles.active=prod
+
+Restart=always
+RestartSec=5
+SuccessExitStatus=143
+
+# 日志由程序自身写入 LOG_DIR，systemd 侧仅兜底
+StandardOutput=append:/opt/depot-ms/logs/stdout.log
+StandardError=append:/opt/depot-ms/logs/stderr.log
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/depot-ms
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+# 生产环境配置：人大金仓 KingbaseES（通过环境变量或启动参数覆盖）
+spring:
+  datasource:
+    driver-class-name: com.kingbase8.Driver
+    url: jdbc:kingbase8://${KINGBASE_HOST:127.0.0.1}:${KINGBASE_PORT:54321}/${KINGBASE_DB:depot}
+    username: ${KINGBASE_USER:depot}
+    password: ${KINGBASE_PASSWORD:depot}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  upload-dir: ${UPLOAD_DIR:./data/files}
+  auto-init-schema: true
+
+logging:
+  file:
+    name: ${LOG_DIR:./logs}/depot-ms.log
+  level:
+    com.cwd: info
+    root: warn

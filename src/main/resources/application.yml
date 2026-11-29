@@ -1,0 +1,41 @@
+# 开发/测试环境默认配置（H2，PostgreSQL 兼容模式）
+spring:
+  profiles:
+    active: dev
+  application:
+    name: depot-ms
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 600MB
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:./data/h2db;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+  # 生产（人大金仓）请使用 --spring.profiles.active=prod，见 application-prod.yml
+
+server:
+  port: 8080
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        name: DEPOTSESSION
+    encoding:
+      charset: UTF-8
+      force: true
+
+app:
+  # 命令附件存储目录（相对部署目录，可用绝对路径覆盖）
+  upload-dir: ./data/files
+  # 启动时若数据表不存在则自动建表并初始化种子数据（34 个测试车站）
+  auto-init-schema: true
+
+logging:
+  file:
+    name: ./logs/depot-ms.log
+  level:
+    com.cwd: info
+    root: warn
